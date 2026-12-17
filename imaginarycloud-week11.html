@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imaginary Cloud Week 11</title>
+<meta name="claude:search" content="Weekly LinkedIn outbound report for an engineering services client, week 11. Shows headline numbers, the all time funnel, a per account table, a week by week bar chart, campaign table, follow ups and new open doors, quotes and next steps. Soft pink and navy rounded cards, like a friendly agency status report.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a soft folded-paper report: hero note, two channel "cards" with mini funnels, then a two-column wins / watch list and a checklist. */
+:root{
+  --bg:#fff7f8;
+  --paper:#ffffff;
+  --panel:#f8fafc;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#f1dfe3;
+  --navy:#1e3a8a;
+  --navy-soft:rgba(30,58,138,.08);
+  --rose:#fb7185;
+  --rose-soft:rgba(251,113,133,.14);
+  --rose-ink:#be123c;
+  --good:#059669;
+  --good-soft:rgba(5,150,105,.12);
+  --warn:#b45309;
+  --warn-soft:rgba(245,158,11,.14);
+  --fold:#fde2e7;
+  --shadow:0 1px 0 rgba(30,58,138,.04),0 10px 30px -18px rgba(30,58,138,.35);
+  --display:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;
+  --body:"Nunito",ui-rounded,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1224;--paper:#141c35;--panel:#18213d;--ink:#eef2ff;--muted:#9aa6c4;--line:#26304f;
+  --navy:#a5b8f5;--navy-soft:rgba(165,184,245,.12);--rose:#fb8399;--rose-soft:rgba(251,113,133,.18);--rose-ink:#fda4b4;
+  --good:#34d399;--good-soft:rgba(52,211,153,.14);--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--fold:#3a2440;
+  --shadow:0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1224;--paper:#141c35;--panel:#18213d;--ink:#eef2ff;--muted:#9aa6c4;--line:#26304f;
+  --navy:#a5b8f5;--navy-soft:rgba(165,184,245,.12);--rose:#fb8399;--rose-soft:rgba(251,113,133,.18);--rose-ink:#fda4b4;
+  --good:#34d399;--good-soft:rgba(52,211,153,.14);--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--fold:#3a2440;
+  --shadow:0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:40px 64px}
+.wrap{max-width:980px;margin-inline:auto;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{display:grid;gap:14px;padding-block:8px 4px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-ink);background:var(--rose-soft);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.lead b{color:var(--ink)}
+
+/* folded-paper card */
+.card{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px;min-width:0}
+.card.fold::after{content:"";position:absolute;top:-1.5px;right:-1.5px;width:34px;height:34px;border-top-right-radius:22px;background:linear-gradient(225deg,var(--bg) 0 50%,var(--fold) 50% 100%);border-bottom-left-radius:10px}
+
+/* headline stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:4px;min-width:0}
+.stat .k{font-size:13px;font-weight:700;color:var(--muted)}
+.stat .v{font-family:var(--display);font-weight:600;font-size:34px;color:var(--navy);line-height:1.1}
+.stat .s{font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;vertical-align:middle}
+.chip.good{color:var(--good);background:var(--good-soft)}
+.chip.warn{color:var(--warn);background:var(--warn-soft)}
+.chip.rose{color:var(--rose-ink);background:var(--rose-soft)}
+
+/* channels */
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ch-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.badge svg{width:22px;height:22px}
+.badge.li{background:var(--navy-soft);color:var(--navy)}
+.badge.em{background:var(--rose-soft);color:var(--rose-ink)}
+.ch-head h2{font-size:24px;font-weight:600}
+.ch-sub{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.funnel{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.step .lbl{font-weight:700;font-size:14.5px}
+.step .val{font-family:var(--display);font-weight:600;font-size:20px;color:var(--navy)}
+.step .val small{font-family:var(--body);font-size:12.5px;font-weight:700;color:var(--muted);margin-left:6px}
+.bar{grid-column:1/-1;height:12px;border-radius:999px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:999px;min-width:6px}
+.li .bar i{background:var(--navy)}
+.em .bar i{background:var(--rose)}
+.bar i.zero{min-width:0;width:0!important}
+.note{margin-top:18px;font-size:14px;color:var(--muted);background:var(--panel);border-radius:14px;padding:12px 14px}
+.note b{color:var(--ink)}
+
+/* joao callout */
+.joao{display:flex;gap:18px;align-items:center;background:linear-gradient(120deg,var(--navy-soft),var(--rose-soft));border:1.5px solid var(--line);border-radius:22px;padding:20px 22px}
+.joao .avatar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--paper);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:24px;box-shadow:0 0 0 4px var(--paper)}
+.joao h3{font-size:20px;font-weight:600;color:var(--navy)}
+.joao p{color:var(--muted);font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--good);background:var(--good-soft);padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* wins / watch */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.two h2{font-size:22px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px}
+.list li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:8px;background:var(--mk)}
+.wins{--mk:var(--good)}
+.watch{--mk:var(--warn)}
+.list b{color:var(--ink)}
+.list span{color:var(--muted)}
+
+/* next steps */
+.next h2{font-size:22px;font-weight:600;margin-bottom:6px}
+.next .ch-sub{margin-bottom:14px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--panel);cursor:pointer;font-size:15px}
+.todo input{appearance:none;flex:none;width:22px;height:22px;border-radius:8px;border:2px solid var(--rose);background:var(--paper);display:grid;place-items:center;margin:0;cursor:pointer}
+.todo input:checked{background:var(--rose)}
+.todo input:checked::after{content:"";width:6px;height:11px;border:solid var(--paper);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.todo input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.todo input:checked + span{color:var(--muted);text-decoration:line-through}
+
+footer{text-align:center;color:var(--muted);font-size:13px}
+footer b{color:var(--rose-ink)}
+
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.channels,.two{grid-template-columns:1fr}}
+@media (max-width:420px){.joao{flex-direction:column;align-items:flex-start}.stat .v{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.live::before{animation:none}}
+
+/* quotes */
+.said h2,.fresh h2{font-size:22px;font-weight:600;margin-bottom:6px}
+.said .ch-sub,.fresh .ch-sub{margin-bottom:16px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q{margin:0;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px;min-width:0}
+.q blockquote{margin:0;font-family:var(--display);font-weight:500;font-size:17px;line-height:1.35;color:var(--navy)}
+.q figcaption{font-size:13px;font-weight:700;color:var(--muted)}
+.said .note,.fresh .note{margin-top:16px}
+.joao .avatar{background:var(--good)}
+.joao h3 .chip{margin-left:6px}
+/* new campaigns */
+.camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.camp{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.camp .chip{width:max-content}
+.camp h3{font-size:19px;font-weight:600;color:var(--navy)}
+.camp p{font-size:14.5px;color:var(--muted)}
+.camp dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0}
+.camp dl div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.camp dt{font-size:12px;font-weight:700;color:var(--muted)}
+.camp dd{margin:0;font-family:var(--display);font-weight:600;font-size:20px;color:var(--navy)}
+.camp dd small{display:block;font-family:var(--body);font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2}
+/* lead lists */
+.list-d{margin-top:14px;border:1.5px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden}
+.list-d summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:14px 18px;font-family:var(--display);font-weight:600;font-size:17px;color:var(--navy)}
+.list-d summary::-webkit-details-marker{display:none}
+.list-d summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--rose-soft);color:var(--rose-ink);font-size:18px;line-height:1;margin-right:-2px;order:-1}
+.list-d[open] summary::before{content:"\2212"}
+.list-d summary span:first-of-type{flex:1;min-width:0}
+.list-d summary:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.sum-meta{font-family:var(--body);font-size:13px;font-weight:700;color:var(--muted)}
+.tbl{overflow-x:auto;border-top:1.5px solid var(--line);max-height:520px;overflow-y:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.tbl th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 14px}
+.tbl td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td b{display:block;font-weight:700}
+.tbl td span:not(.chip){display:block;font-size:12.5px;color:var(--muted)}
+.tbl td.co{font-weight:700;color:var(--navy)}
+.chip.soft{color:var(--muted);background:var(--panel);border:1px solid var(--line)}
+@media (max-width:820px){.quotes,.camps{grid-template-columns:1fr}}
+
+.camps3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.learn h2{font-size:22px;font-weight:600;margin-bottom:14px}
+.learn{--mk:var(--rose)}
+
+.pipe h2{font-size:22px;font-weight:600;margin-bottom:6px}
+.pipe .ch-sub{margin-bottom:16px}
+.tbl-open{max-height:none;overflow-y:visible;border:1.5px solid var(--line);border-radius:14px}
+.tbl-open th{position:static}
+.tbl td.co span{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tbl td .chip{white-space:nowrap}
+.fresh .camps{margin-top:0}
+.todo .chip{margin-left:4px}
+.todo input:checked + span .chip{text-decoration:none}
+.next-up .avatar{background:var(--rose)}
+.coming{--mk:var(--navy)}
+
+.coming{--mk:var(--navy)}
+.coming h2{font-size:22px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.tbl td .chip{white-space:normal}
+
+.tbl th.r,.tbl td.r{text-align:right;white-space:nowrap}
+.weekly h2{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px}
+.sw-sent,.ws{background:var(--navy-soft);border:1px solid var(--navy)}
+.sw-acc,.wa{background:var(--rose)}
+.weeks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.weeks li{display:grid;grid-template-columns:56px minmax(0,1fr) 92px;align-items:center;gap:10px}
+.weeks .wl{font-size:13px;font-weight:700;color:var(--muted)}
+.weeks .wt{position:relative;height:18px}
+.weeks .wt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.weeks .wt .ws{border:1px solid var(--navy);opacity:.9}
+.weeks .wt .wa{top:4px;bottom:4px;border-radius:4px}
+.weeks .wn{font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.weeks li.part .wl,.weeks li.part .wn{color:var(--rose)}
+.weeks li.part .ws{border-style:dashed}
+
+.tbl table.acct{min-width:0}
+.tbl table.acct th,.tbl table.acct td{padding:10px 8px}
+.conns{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.conns li{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.conns b{display:block;font-family:var(--display);font-weight:600;font-size:17px;color:var(--navy)}
+.conns span{display:block;font-size:13.5px;color:var(--muted)}
+@media (max-width:820px){.conns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.conns{grid-template-columns:1fr}}
+</style></head><body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Outbound report · Week 11 · 17 Dec 2026</span>
+    <h1>600 connections, <em>and a new conversation at Bostik</em></h1>
+    <p class="lead">We passed <b>3,000 requests</b> and reached <b>600 connections</b> this week, with nine new replies. Delta Electronics has Guilherme's overview, a Technical Manager at Bostik called the topic very interesting, and we are setting new times for the calls with Sunil at Samsung and Alonso at Devro.</p>
+  </header>
+
+  <section class="stats" aria-label="Headline numbers">
+    <div class="stat"><span class="k">LinkedIn requests</span><span class="v num">3,059</span><span class="s">600 accepted · <span class="chip rose">+271 this week</span></span></div>
+    <div class="stat"><span class="k">Acceptance</span><span class="v num">19.6%</span><span class="s">19.9% last week · <span class="chip soft">newest still coming in</span></span></div>
+    <div class="stat"><span class="k">LinkedIn replies</span><span class="v num">98</span><span class="s">19.3% of messaged · <span class="chip rose">+9 this week</span></span></div>
+    <div class="stat"><span class="k">Meetings booked</span><span class="v num">3</span><span class="s"><span class="chip good">+1 this week</span> · being moved to a new time</span></div>
+  </section>
+
+  <section class="joao" aria-label="Calls getting a new time">
+    <span class="avatar" aria-hidden="true">2</span>
+    <div>
+      <h3>Two calls getting a new time <span class="chip warn">In progress</span></h3>
+      <p><b>Sunil Kumar Gupta</b> at Samsung confirmed Wednesday 16 December but didn't make it to the call. We messaged him within minutes, he answered on LinkedIn straight away, and the next step is a new slot. <b>Alonso Gómez</b> at Devro said Friday would be great. We offered 11:30 Mexico time and are waiting for his confirmation, with his trip to Colombia and Guatemala in between.</p>
+    </div>
+  </section>
+
+  <section class="channels">
+    <article class="card fold li">
+      <div class="ch-head">
+        <span class="badge li" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/></svg></span>
+        <h2>LinkedIn, all time</h2>
+      </div>
+      <p class="ch-sub">25 September to 17 December, all campaigns and all three accounts.</p>
+      <ol class="funnel">
+        <li class="step"><span class="lbl">Connections sent</span><span class="val num">3,059</span><div class="bar"><i style="width:100%"></i></div></li>
+        <li class="step"><span class="lbl">Accepted</span><span class="val num">600<small>19.6%</small></span><div class="bar"><i style="width:19.6%"></i></div></li>
+        <li class="step"><span class="lbl">Messaged</span><span class="val num">507<small>85% of accepted</small></span><div class="bar"><i style="width:16.6%"></i></div></li>
+        <li class="step"><span class="lbl">Replied</span><span class="val num">98<small>19.3% of messaged</small></span><div class="bar"><i style="width:3.2%"></i></div></li>
+        <li class="step"><span class="lbl">Meetings booked</span><span class="val num">3</span><div class="bar"><i style="width:0.1%"></i></div></li>
+      </ol>
+      <p class="note"><b>1,259 messages</b> sent in total, an average of 2.5 per person messaged.</p>
+    </article>
+
+    <article class="card fold em">
+      <div class="ch-head">
+        <span class="badge em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M17 11h5"/></svg></span>
+        <h2>By account</h2>
+      </div>
+      <p class="ch-sub">All three accounts accept at about one in five.</p>
+      <div class="tbl">
+        <table class="acct">
+          <thead><tr><th>Account</th><th class="r">Requests</th><th class="r">Accepted</th><th class="r">Rate</th><th class="r">Replies</th></tr></thead>
+          <tbody>
+            <tr><td class="co">Guilherme</td><td class="r num">1,348</td><td class="r num">272</td><td class="r num">20.2%</td><td class="r num">46</td></tr>
+            <tr><td class="co">João</td><td class="r num">1,379</td><td class="r num">261</td><td class="r num">18.9%</td><td class="r num">41</td></tr>
+            <tr><td class="co">Liana<span>live since 25 Nov</span></td><td class="r num">332</td><td class="r num">67</td><td class="r num">20.2%</td><td class="r num">11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>A gentler pace since Monday.</b> As agreed, all three accounts now share about 45 requests a day between them.</p>
+    </article>
+  </section>
+
+  <section class="card weekly">
+    <h2>Week by week</h2>
+    <p class="ch-sub">Requests sent each week, and how many people accepted that week. The last row is Monday to Thursday only.</p>
+    <div class="legend"><span><i class="sw sw-sent"></i>Requests sent</span><span><i class="sw sw-acc"></i>Accepted</span></div>
+    <ol class="weeks">
+      <li><span class="wl">28 Sep</span><span class="wt"><i class="ws" style="width:58.0%"></i><i class="wa" style="width:4.1%"></i></span><span class="wn num">199 · 14</span></li>
+      <li><span class="wl">5 Oct</span><span class="wt"><i class="ws" style="width:78.7%"></i><i class="wa" style="width:11.7%"></i></span><span class="wn num">270 · 40</span></li>
+      <li><span class="wl">12 Oct</span><span class="wt"><i class="ws" style="width:83.1%"></i><i class="wa" style="width:15.7%"></i></span><span class="wn num">285 · 54</span></li>
+      <li><span class="wl">19 Oct</span><span class="wt"><i class="ws" style="width:78.1%"></i><i class="wa" style="width:21.9%"></i></span><span class="wn num">268 · 75</span></li>
+      <li><span class="wl">26 Oct</span><span class="wt"><i class="ws" style="width:74.3%"></i><i class="wa" style="width:16.9%"></i></span><span class="wn num">255 · 58</span></li>
+      <li><span class="wl">2 Nov</span><span class="wt"><i class="ws" style="width:70.0%"></i><i class="wa" style="width:10.8%"></i></span><span class="wn num">240 · 37</span></li>
+      <li><span class="wl">9 Nov</span><span class="wt"><i class="ws" style="width:79.6%"></i><i class="wa" style="width:16.9%"></i></span><span class="wn num">273 · 58</span></li>
+      <li><span class="wl">16 Nov</span><span class="wt"><i class="ws" style="width:71.4%"></i><i class="wa" style="width:21.3%"></i></span><span class="wn num">245 · 73</span></li>
+      <li><span class="wl">23 Nov</span><span class="wt"><i class="ws" style="width:100.0%"></i><i class="wa" style="width:18.1%"></i></span><span class="wn num">343 · 62</span></li>
+      <li><span class="wl">30 Nov</span><span class="wt"><i class="ws" style="width:74.6%"></i><i class="wa" style="width:20.7%"></i></span><span class="wn num">256 · 71</span></li>
+      <li><span class="wl">7 Dec</span><span class="wt"><i class="ws" style="width:72.0%"></i><i class="wa" style="width:10.8%"></i></span><span class="wn num">247 · 37</span></li>
+      <li class="part"><span class="wl">14 Dec</span><span class="wt"><i class="ws" style="width:51.9%"></i><i class="wa" style="width:6.1%"></i></span><span class="wn num">178 · 21</span></li>
+    </ol>
+    <p class="note">People usually accept within a few days, so the accepted count for the last two weeks will keep growing.</p>
+  </section>
+
+  <section class="card pipe">
+    <h2>Campaigns</h2>
+    <p class="ch-sub">Everything on LinkedIn, all time.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Campaign</th><th class="r">Requests</th><th class="r">Accepted</th><th class="r">Replies</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="co">December list<span>1,059 people, all three accounts</span></td><td class="r num">425</td><td class="r num">44</td><td class="r num">6</td><td><span class="chip good">Running</span></td></tr>
+          <tr><td class="co">Main list<span>2,571 people since September</span></td><td class="r num">2,560</td><td class="r num">543</td><td class="r num">91</td><td><span class="chip soft">Last 5 in follow-up</span></td></tr>
+          <tr><td class="co">Transurb lookalikes<span>66 people</span></td><td class="r num">66</td><td class="r num">10</td><td class="r num">0</td><td><span class="chip soft">Complete</span></td></tr>
+          <tr><td class="co">Referrals<span>Lanes Group, Avinor, Norse Atlantic, Aion Silicon</span></td><td class="r num">8</td><td class="r num">3</td><td class="r num">1</td><td><span class="chip warn">Avinor pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>The December list is a week and a half in.</b> Close to 600 people are still to reach, enough to carry us into January.</p>
+  </section>
+
+  <section class="card fresh">
+    <h2>New connections from the December list</h2>
+    <p class="ch-sub">Some of the 44 people who have accepted so far. Each one has had a first message from us.</p>
+    <ul class="conns">
+      <li><b>Aer Lingus</b><span>Engineering Manager, web and mobile</span></li>
+      <li><b>Vaillant Group UK</b><span>Head of Digital Technology</span></li>
+      <li><b>CMR Surgical</b><span>Data Engineering Manager</span></li>
+      <li><b>Hempel</b><span>Director, Head of Digital Product Line</span></li>
+      <li><b>Keeler</b><span>Head of Software &amp; Systems Engineering</span></li>
+      <li><b>Scania Group</b><span>Engineering Manager, SCADA systems</span></li>
+      <li><b>Carrosserie Hess</b><span>CTO</span></li>
+      <li><b>Connect Bus</b><span>CTO</span></li>
+      <li><b>GN Hearing</b><span>Vice President</span></li>
+    </ul>
+  </section>
+
+  <section class="card pipe">
+    <h2>Followed up from last week</h2>
+    <p class="ch-sub">The open doors from week 10, and where each one stands now.</p>
+    <div class="tbl tbl-open">
+      <table>
+        <thead><tr><th>Company</th><th>What happened</th><th>Where it stands</th></tr></thead>
+        <tbody>
+          <tr><td class="co">Delta Electronics EMEA<span>Kai-Wei Hu, Head of Product, Industrial Automation</span></td><td>Asked for the general idea, so Guilherme sent a full overview on 10 December. We checked in again on the 16th.</td><td><span class="chip warn">Waiting on his reply</span></td></tr>
+          <tr><td class="co">Samsung<span>Sunil Kumar Gupta, Product &amp; Business Head</span></td><td>Call booked for 16 December. He didn't join, then answered our message the same morning.</td><td><span class="chip good">New time to set</span></td></tr>
+          <tr><td class="co">Devro<span>Alonso Gómez</span></td><td>Chose Friday for the call, and we offered 11:30 Mexico time</td><td><span class="chip warn">Waiting on his reply</span></td></tr>
+          <tr><td class="co">OAG<span>Mike Ferguson, VP Sales EMEA, APAC &amp; China</span></td><td>Offered to put Guilherme in touch with one of his team by email</td><td><span class="chip rose">Intro open</span></td></tr>
+          <tr><td class="co">Azelis<span>Chris Sacy, MD Middle East &amp; Africa</span></td><td>Pointed us to HQ</td><td><span class="chip rose">HQ contact is next</span></td></tr>
+          <tr><td class="co">Lanes Group<span>IT and transformation team</span></td><td>All messages sent to the two who accepted</td><td><span class="chip soft">No reply yet</span></td></tr>
+          <tr><td class="co">Avinor<span>Lars Erik Flatner</span></td><td>Connection request sent, mentioning Jørn</td><td><span class="chip warn">Not accepted yet</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card pipe">
+    <h2>New open door</h2>
+    <p class="ch-sub">This week's reply that points somewhere useful.</p>
+    <div class="tbl tbl-open">
+      <table>
+        <thead><tr><th>Who</th><th>What they said</th><th>Our next step</th></tr></thead>
+        <tbody>
+          <tr><td class="co">Bostik<span>Razvan Laurentiu Halcu, Technical Manager, Buftea, Romania, via Liana</span></td><td>Finds the topic very interesting, with nothing like it running right now. We invited him to a short call.</td><td><span class="chip good">Agree a time</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card said">
+    <h2>What they're telling us</h2>
+    <p class="ch-sub">Nine new replies this week, plus the open conversations. Of the nine: one interested in the topic, two friendly acknowledgements, and six that aren't a fit right now.</p>
+    <div class="quotes">
+      <figure class="q"><blockquote>"The topic is very interesting. For the moment we don't have anything like that going."</blockquote><figcaption>Technical Manager, Bostik · LinkedIn · <span class="chip good">Open door</span></figcaption></figure>
+      <figure class="q"><blockquote>"Could you please share with me the general idea from your side?"</blockquote><figcaption>Head of Product, Delta Electronics EMEA · LinkedIn · <span class="chip good">Overview sent</span></figcaption></figure>
+      <figure class="q"><blockquote>"Friday will be great, let me know the hour."</blockquote><figcaption>Field Technical Manager, Devro · LinkedIn · <span class="chip good">Call</span></figcaption></figure>
+      <figure class="q"><blockquote>"Wednesday 4:45PM would be fine."</blockquote><figcaption>Product &amp; Business Head, Samsung · LinkedIn · <span class="chip good">New time to set</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card wins">
+      <h2><span class="dot" style="background:var(--good)"></span>What's working</h2>
+      <ul class="list">
+        <li><div><b>Replies are holding up.</b> <span>19.3% of the people we message write back, up from 19.0% last week.</span></div></li>
+        <li><div><b>Liana's account.</b> <span>332 requests, 20.2% accepted, and both Sunil and Razvan came through her.</span></div></li>
+        <li><div><b>Real answers win conversations.</b> <span>Razvan opened up once we replied with examples for a production site like his.</span></div></li>
+        <li><div><b>The right people are accepting.</b> <span>CTOs and heads of software and digital, at companies like Vaillant, Keeler and Hess.</span></div></li>
+      </ul>
+    </div>
+    <div class="card coming">
+      <h2><span class="dot" style="background:var(--navy)"></span>What's coming</h2>
+      <ul class="list">
+        <li><div><b>Three calls to land.</b> <span>Sunil and Alonso with new times, and Razvan for a first chat.</span></div></li>
+        <li><div><b>Delta Electronics.</b> <span>Kai-Wei has the overview, so the next message offers a short call.</span></div></li>
+        <li><div><b>The rest of the December list.</b> <span>Close to 600 people still to reach.</span></div></li>
+        <li><div><b>Follow-up messages.</b> <span>The newest connections are between their first and third message.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card fold next">
+    <h2>Our next steps for week twelve</h2>
+    <p class="ch-sub">Get the calls back in the diary and keep the December list moving.</p>
+    <ul class="todo">
+      <li><label for="t1"><input type="checkbox" id="t1"><span>Offer Sunil at Samsung two new times and resend the invite</span></label></li>
+      <li><label for="t2"><input type="checkbox" id="t2"><span>Message Alonso at Devro with a time that works around his trip</span></label></li>
+      <li><label for="t3"><input type="checkbox" id="t3"><span>Offer Kai-Wei at Delta Electronics a 20 minute call</span></label></li>
+      <li><label for="t4"><input type="checkbox" id="t4"><span>Agree a time with Razvan at Bostik</span></label></li>
+      <li><label for="t5"><input type="checkbox" id="t5"><span>Find and contact OAG's recruitment and engineering leads, mentioning Mike</span></label></li>
+      <li><label for="t6"><input type="checkbox" id="t6"><span>Find the right contact at Azelis HQ, mentioning Chris</span></label></li>
+      <li><label for="t7"><input type="checkbox" id="t7"><span>Catch up with João on the hot lead calls</span></label></li>
+    </ul>
+  </section>
+
+  <footer>Made with care by <b>Leadgami</b> · numbers from our LinkedIn tracking, 25 Sep to 17 Dec 2026</footer>
+</div>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.todo input');
+  boxes.forEach(function(b){
+    try{ if(localStorage.getItem('wk11-'+b.id)==='1') b.checked=true; }catch(e){}
+    b.addEventListener('change',function(){ try{ localStorage.setItem('wk11-'+b.id,b.checked?'1':'0'); }catch(e){} });
+  });
+})();
+</script>
+</body></html>
